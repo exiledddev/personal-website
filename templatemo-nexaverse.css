@@ -14,17 +14,17 @@ https://templatemo.com/tm-603-nexaverse
 }
 
 :root {
-	--primary: #ff0404;
-	--secondary: #6d0000;
-	--accent: #dd4e4e;
-	--dark-1: #120a0a;
-	--dark-2: #1f1212;
-	--dark-3: #2e1a1a;
+	--primary: #ff55cc;
+	--secondary: #001aac;
+	--accent: #4eccdd;
+	--dark-1: #0a0a12;
+	--dark-2: #121d1f;
+	--dark-3: #291a2e;
 	--glass-bg: rgba(116, 116, 116, 0.03);
 	--glass-border: rgba(255, 255, 255, 0.08);
-	--glow-cyan: rgba(255, 0, 0, 0.4);
-	--glow-org: rgba(255, 153, 0, 0.4);
-	--glow-magenta: rgba(255, 0, 0, 0.4);
+	--glow-cyan: rgba(0, 153, 255, 0.4);
+	--glow-org: rgba(234, 0, 255, 0.4);
+	--glow-magenta: rgba(17, 0, 255, 0.4);
 }
 
 body {
@@ -43,8 +43,7 @@ body {
 	height: 100%;
 	object-fit:cover;
 	z-index: -1;
-	opacity: 0.1;
-	filter:hue-rotate(30deg)
+	opacity: 0.25;
 }
 
 /* Ambient Background */
@@ -73,6 +72,7 @@ body {
 	top: -200px;
 	left: -200px;
 	animation-delay: 0s;
+	opacity:0;
 }
 
 .orb-2 {
@@ -82,6 +82,7 @@ body {
 	bottom: -150px;
 	right: -150px;
 	animation-delay: -7s;
+	opacity:0;
 }
 
 .orb-3 {
@@ -92,6 +93,7 @@ body {
 	left: 50%;
 	transform: translate(-50%, -50%);
 	animation-delay: -14s;
+	opacity:0;
 }
 
 @keyframes float {
@@ -234,7 +236,7 @@ body {
 .logo {
 	width: 300px;
 	height: 300px;
-	margin: 0 auto -25px;
+	margin: -20px auto -25px;
 	position: relative;
 }
 
@@ -282,9 +284,11 @@ body {
 .menu-item {
 	height: 170px;
 	background: var(--glass-bg);
-	backdrop-filter: blur(3px);
-	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
 	border: 1px solid var(--glass-border);
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+	text-shadow: 0 0 5px rgba(0, 0, 0, 1);
 	border-radius: 24px;
 	display: flex;
 	flex-direction: column;
@@ -301,10 +305,11 @@ body {
 .header.desc-box {
 	width:57%;
 	background: rgba(116, 116, 116, 0.01);
-	backdrop-filter: blur(2px);
-	-webkit-backdrop-filter: blur(2px);
-	border: 1px solid var(--primary);
-	box-shadow: 0 0 25px rgba(255, 0, 0, 0.26);
+	backdrop-filter: blur(5px);
+	-webkit-backdrop-filter: blur(5px);
+	border: 1px solid var(--glass-border);
+	box-shadow: 0 0 25px rgba(0, 0, 0, 0.363);
+	text-shadow: 0 0 5px rgba(0, 0, 0, 1);
 	border-radius: 24px;
 	display:flex;
 	flex-direction: column;
@@ -338,6 +343,8 @@ body {
     position: relative;
     padding-bottom: 2px;
     transition: all 0.3s ease;
+	text-shadow: 0 0 8px var(--primary);
+	font-weight: 600;
 }
 
 .header.desc-box a:visited{
@@ -433,7 +440,7 @@ a:active {
 	right: 0;
 	height: 50%;
 	background: linear-gradient(180deg,
-			rgba(255, 255, 255, 0.0) 0%,
+			rgba(255, 255, 255, 0.05) 0%,
 			rgba(255, 255, 255, 0.0) 40%,
 			transparent 100%);
 	border-radius: 24px 24px 0 0;
@@ -447,11 +454,10 @@ a:active {
 
 .menu-item:hover {
 	transform: translateY(-10px) scale(1.02);
-	background: rgba(255, 0, 0, 0.08);
-	border-color: var(--primary);
+	background: rgba(59, 209, 255, 0.1);
+	border-color: var(--accent);
 	box-shadow:
-		0 20px 40px rgba(0, 0, 0, 0.4),
-		0 0 30px rgba(220, 0, 0, 0.2);
+		0 0 30px var(--glow-cyan);
 }
 
 .menu-item.visible {
@@ -510,10 +516,11 @@ a:active {
 	margin-bottom: 15px;
 	position: relative;
 	background: linear-gradient(135deg,
-			rgba(255, 0, 0, 0.15) 0%,
-			rgba(255, 0, 0, 0.15) 100%);
+			rgba(225, 0, 255, 0.00) 0%,
+			rgba(0, 183, 255, 0.15) 100%);
 	border: 1px solid rgba(255, 255, 255, 0.1);
 	color: var(--primary);
+	backdrop-filter: blur(50px);
 	text-shadow: 0 0 20px var(--glow-cyan);
 	transition: all 0.4s ease;
 	overflow: hidden;
@@ -532,10 +539,10 @@ a:active {
 	margin-bottom: 15px;
 	position: relative;
 	background: linear-gradient(135deg,
-			rgba(255, 166, 0, 0.15) 0%,
-			rgba(255, 128, 0, 0.15) 100%);
+			rgba(255, 251, 0, 0.15) 0%,
+			rgba(255, 123, 0, 0.15) 100%);
 	border: 1px solid rgba(255, 255, 255, 0.1);
-	color: orange;
+	color: yellow;
 	text-shadow: 0 0 20px var(--glow-org);
 	transition: all 0.4s ease;
 	overflow: hidden;
@@ -544,7 +551,7 @@ a:active {
 .menu-badge-about svg {
 	width:40px;
 	height:40px;
-	fill:#ff9f22b0;
+	fill:rgba(255, 241, 43, 0.774);
 }
 
 .menu-badge svg {
@@ -590,7 +597,7 @@ a:active {
 	border-radius: 50%;
 	border: 2px solid transparent;
 	border-top-color: var(--primary);
-	border-right-color: rgba(220, 0, 0, 0.5);
+	border-right-color: rgba(0, 158, 220, 0.5);
 	opacity: 0;
 	transition: opacity 0.4s ease;
 }
@@ -601,7 +608,7 @@ a:active {
 	inset: -3px;
 	border-radius: 50%;
 	border: 2px solid transparent;
-	border-top-color: gold;
+	border-top-color: yellow;
 	border-right-color: rgba(220, 128, 0, 0.5);
 	opacity: 0;
 	transition: opacity 0.4s ease;
@@ -609,16 +616,16 @@ a:active {
 
 .menu-item:hover .menu-badge {
 	background: linear-gradient(135deg,
-			rgba(255, 0, 0, 0.2) 0%,
-			rgba(220, 0, 0, 0.15) 100%);
+			rgba(204, 0, 255, 0) 0%,
+			rgba(213, 0, 220, 0.50) 100%);
 	transform: scale(1.1);
-	box-shadow: 0 0 25px rgba(220, 0, 0, 0.25);
+	box-shadow: 0 0 25px rgba(220, 0, 147, 0.50);
 }
 
 .menu-item:hover .menu-badge-about {
 	background: linear-gradient(135deg,
-			rgba(255, 153, 0, 0.2) 0%,
-			rgba(220, 143, 0, 0.15) 100%);
+			rgba(255, 208, 0, 0.2) 0%,
+			rgba(220, 106, 0, 0.15) 100%);
 	transform: scale(1.1);
 	box-shadow: 0 0 25px rgba(220, 132, 0, 0.25);
 }
@@ -644,7 +651,8 @@ a:active {
 	font-weight: 400;
 	letter-spacing: 3px;
 	text-transform: uppercase;
-	color: rgba(255, 255, 255, 0.7);
+	color: var(--accent);
+	text-shadow: 0 0 10px var(--accent);
 	transition: all 0.3s ease;
 }
 
@@ -1814,6 +1822,12 @@ a:active {
 	font-size: 16px;
 	color: rgba(255, 255, 255, 0.4);
 	letter-spacing: 1px;
+}
+
+.footer u {
+	text-shadow:  
+		0 0 20px var(--accent),
+		0 0 5px var(--glow-cyan);
 }
 
 .footer b {
